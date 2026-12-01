@@ -99,6 +99,30 @@ const useStyles = makeStyles({
   },
   status: { marginTop: "18px" },
   footer: { marginTop: "18px", color: tokens.colorNeutralForeground3, fontSize: "12px", lineHeight: 1.5 },
+  housingHero: {
+    overflow: "hidden", borderRadius: "16px", border: `1px solid ${tokens.colorNeutralStroke2}`,
+    background: "#e8eee5", boxShadow: "0 16px 40px rgba(32,55,45,.08)",
+  },
+  housingHeroInner: {
+    minHeight: "320px", display: "grid", gridTemplateColumns: "minmax(0, 1.12fr) minmax(280px, .88fr)",
+    "@media (max-width: 760px)": { gridTemplateColumns: "1fr", minHeight: "auto" },
+  },
+  housingHeroCopy: { padding: "38px", display: "flex", flexDirection: "column", justifyContent: "center", "@media (max-width: 760px)": { padding: "28px 24px" } },
+  housingEyebrow: { color: "#58745e", fontSize: "12px", fontWeight: 700, letterSpacing: "1.2px", textTransform: "uppercase" },
+  housingTitle: { margin: "10px 0 12px", maxWidth: "520px", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: "38px", lineHeight: 1.08, letterSpacing: "-1.2px", "@media (max-width: 760px)": { fontSize: "31px" } },
+  housingText: { maxWidth: "560px", margin: 0, color: "#4b5c50", lineHeight: 1.65 },
+  housingActions: { display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "24px" },
+  housingVisual: { position: "relative", minHeight: "320px", backgroundImage: 'url("/images/sample-woman.jpg")', backgroundSize: "cover", backgroundPosition: "center 35%", "@media (max-width: 760px)": { minHeight: "210px", order: -1 } },
+  housingVisualLabel: { position: "absolute", left: "18px", bottom: "18px", padding: "10px 13px", borderRadius: "8px", backgroundColor: "rgba(255,255,255,.92)", color: "#315b43", fontSize: "12px", fontWeight: 700, boxShadow: "0 8px 24px rgba(32,55,45,.12)" },
+  housingSearchBar: { marginTop: "18px", padding: "10px", borderRadius: "12px", display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: "8px", backgroundColor: "#fff", border: `1px solid ${tokens.colorNeutralStroke2}`, boxShadow: "0 10px 30px rgba(32,55,45,.08)", "@media (max-width: 760px)": { gridTemplateColumns: "1fr" } },
+  housingSearchField: { minHeight: "48px", padding: "8px 12px", display: "flex", flexDirection: "column", justifyContent: "center", borderRight: `1px solid ${tokens.colorNeutralStroke2}`, "@media (max-width: 760px)": { borderRight: "none", borderBottom: `1px solid ${tokens.colorNeutralStroke2}` } },
+  housingSearchLabel: { color: tokens.colorNeutralForeground3, fontSize: "11px", textTransform: "uppercase", letterSpacing: ".7px", marginBottom: "3px" },
+  housingSearchValue: { color: "#30483a", fontSize: "14px", fontWeight: 650 },
+  housingGrid: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "14px", marginTop: "16px", "@media (max-width: 760px)": { gridTemplateColumns: "1fr" } },
+  housingSearchCard: { position: "relative", overflow: "hidden", padding: "22px", borderRadius: "12px", minHeight: "156px", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "none", border: `1px solid ${tokens.colorNeutralStroke2}`, transition: "transform .18s ease, border-color .18s ease", ":hover": { transform: "translateY(-3px)", borderColor: "#aab8a4" } },
+  housingCity: { display: "block", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: "21px", marginBottom: "6px" },
+  housingCardText: { color: tokens.colorNeutralForeground2, margin: 0, lineHeight: 1.45, fontSize: "13px" },
+  externalNote: { margin: "14px 0 0", color: tokens.colorNeutralForeground3, fontSize: "12px", lineHeight: 1.5 },
 });
 
 const navItems = [
@@ -391,11 +415,60 @@ export function App() {
               <BlockedProfiles session={session} />
             </>
           )}
-          {(selected === "casas" || selected === "favoritos") && (
+          {selected === "casas" && (
+            <>
+              <Card className={styles.housingHero}>
+                <div className={styles.housingHeroInner}>
+                  <div className={styles.housingHeroCopy}>
+                    <Text className={styles.housingEyebrow}>Pesquisas externas</Text>
+                    <h2 className={styles.housingTitle}>Primeiro o lugar. Depois, a vida em comum.</h2>
+                    <p className={styles.housingText}>Abre a busca oficial do Idealista e confirma diretamente as fotos, disponibilidade, preço e contacto do imóvel.</p>
+                    <div className={styles.housingActions}>
+                      <Button appearance="primary" onClick={() => window.open("https://www.idealista.pt/arrendar-casas/", "_blank", "noopener,noreferrer")}>Pesquisar no Idealista</Button>
+                      <Button appearance="secondary" onClick={() => setSelected("descobrir")}>Encontrar companhia</Button>
+                    </div>
+                  </div>
+                  <div className={styles.housingVisual} role="img" aria-label="Pessoa num espaço acolhedor">
+                    <div className={styles.housingVisualLabel}>Ideal para começar uma casa nova</div>
+                  </div>
+                </div>
+              </Card>
+
+              <div className={styles.housingSearchBar}>
+                <div className={styles.housingSearchField}><span className={styles.housingSearchLabel}>Localização</span><span className={styles.housingSearchValue}>Portugal inteiro</span></div>
+                <div className={styles.housingSearchField}><span className={styles.housingSearchLabel}>Tipo de busca</span><span className={styles.housingSearchValue}>Casas para arrendar</span></div>
+                <Button appearance="primary" onClick={() => window.open("https://www.idealista.pt/arrendar-casas/", "_blank", "noopener,noreferrer")}>Pesquisar</Button>
+              </div>
+
+              <h2 className={styles.sectionTitle}>Explora uma zona</h2>
+              <div className={styles.housingGrid}>
+                {[
+                  { city: "Lisboa", path: "lisboa", text: "Lisboa e arredores" },
+                  { city: "Porto", path: "porto", text: "Porto e Grande Porto" },
+                  { city: "Coimbra", path: "coimbra", text: "Coimbra e região" },
+                ].map((area) => (
+                  <Card key={area.path} className={styles.housingSearchCard}>
+                    <div>
+                      <Text className={styles.housingCity} weight="semibold">{area.city}</Text>
+                      <p className={styles.housingCardText}>{area.text}</p>
+                    </div>
+                    <Button
+                      appearance="subtle"
+                      onClick={() => window.open(`https://www.idealista.pt/arrendar-casas/${area.path}/`, "_blank", "noopener,noreferrer")}
+                    >
+                      Ver casas disponíveis
+                    </Button>
+                  </Card>
+                ))}
+              </div>
+              <p className={styles.externalNote}>Conteúdo externo: os anúncios, disponibilidade, preços e contacto são geridos pelo Idealista.</p>
+            </>
+          )}
+          {selected === "favoritos" && (
             <Card className={styles.profileCard}>
-              <Text weight="semibold">Esta área será ligada numa próxima etapa.</Text>
-              <p>Por agora, podes completar o perfil e conhecer pessoas em zonas compatíveis.</p>
-              <Button appearance="primary" onClick={() => setSelected("perfil")}>Completa o perfil</Button>
+              <Text weight="semibold">Ainda não tens favoritos guardados.</Text>
+              <p>Quando tiveres casas ou perfis para guardar, ficam disponíveis aqui.</p>
+              <Button appearance="primary" onClick={() => setSelected("casas")}>Explorar casas</Button>
             </Card>
           )}
         </main>
