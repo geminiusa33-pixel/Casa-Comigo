@@ -119,7 +119,7 @@ const useStyles = makeStyles({
   housingSearchLabel: { color: tokens.colorNeutralForeground3, fontSize: "11px", textTransform: "uppercase", letterSpacing: ".7px", marginBottom: "3px" },
   housingSearchValue: { color: "#30483a", fontSize: "14px", fontWeight: 650 },
   housingGrid: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "14px", marginTop: "16px", "@media (max-width: 760px)": { gridTemplateColumns: "1fr" } },
-  housingSearchCard: { position: "relative", overflow: "hidden", padding: "22px", borderRadius: "12px", minHeight: "156px", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "none", border: `1px solid ${tokens.colorNeutralStroke2}`, transition: "transform .18s ease, border-color .18s ease", ":hover": { transform: "translateY(-3px)", borderColor: "#aab8a4" } },
+  housingSearchCard: { position: "relative", overflow: "hidden", padding: "22px", borderRadius: "12px", minHeight: "156px", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "none", border: `1px solid ${tokens.colorNeutralStroke2}` },
   housingCity: { display: "block", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: "21px", marginBottom: "6px" },
   housingCardText: { color: tokens.colorNeutralForeground2, margin: 0, lineHeight: 1.45, fontSize: "13px" },
   externalNote: { margin: "14px 0 0", color: tokens.colorNeutralForeground3, fontSize: "12px", lineHeight: 1.5 },
